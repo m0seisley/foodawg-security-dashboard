@@ -1,0 +1,103 @@
+name: Refresh public dashboard and deploy Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 10 * * *'
+      timezone: Europe/London
+    - cron: '15 8 * * 1'
+      timezone: Europe/London
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-dashboard-pages
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/state.json
+          key: dashboard-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dashboard-public-v1-
+      - name: Recover archive if cache is missing
+        run: |
+          bash scripts/archive_git.sh open .archive-store
+          python scripts/restore_archive.py .archive-store/snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m unittest discover -s tests -v
+      - name: Fetch public feeds
+        run: python scripts/refresh.py
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@v4
+        with:
+          path: .cache/state.json
+          key: dashboard-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-state
+          path: .cache/state.json
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
+  archive_and_build:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-state
+          path: .cache
+      - name: Load persistent public daily archive
+        run: bash scripts/archive_git.sh open .archive-store
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build current dashboard, CVE pages, archive search and SEO
+        run: python scripts/build.py --archive-dir .archive-store/snapshots
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Persist archive in data-only branch
+        run: bash scripts/archive_git.sh publish .archive-store
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: archive_and_build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-28",
+  "window": "21–28 December 2026",
+  "provenance": "Editorial summary adapted from the completed Monday DevOps Weekly Brief. Historical snapshot; not a new verification or tenant assessment.",
+  "items": [
+    {
+      "category": "Confirmed",
+      "product": "Forgejo",
+      "change": "CVE-2026-159194: exploited Actions secret exposure; fixed in 15.0.15 and 17.0.5.",
+      "impact": "Privileged workflow credentials may be exposed.",
+      "action": "Patch affected Forgejo releases, review privileged runs and rotate potentially exposed credentials. Gitea is a separate product.",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+    },
+    {
+      "category": "Carry-forward",
+      "product": "Terraform / HCP",
+      "change": "28 December audit-retention deadline from HCSEC-2026-64.",
+      "impact": "Extended incident audit history may revert to normal retention.",
+      "action": "Export available evidence and contact support if required. Not a direct change to S3/DynamoDB backends.",
+      "url": "https://discuss.hashicorp.com/c/security/49"
+    },
+    {
+      "category": "Carry-forward",
+      "product": "CAPZ / Kubernetes",
+      "change": "CVE-2026-153060 and CVE-2026-153059 affect qualifying CAPZ management clusters.",
+      "impact": "Identity credentials and controller-readable files can be exposed across namespace boundaries.",
+      "action": "Review AzureClusterIdentity permissions; patch appropriate release line and assess credential rotation.",
+      "url": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-hxf7-fh84-qwmh"
+    },
+    {
+      "category": "Carry-forward",
+      "product": "Gitea",
+      "change": "28.5.0 security maintenance includes state-access and server-execution fixes.",
+      "impact": "Developer platform state and runner trust require review.",
+      "action": "Back up repositories and database; validate image pins, Actions, package access and collaborator revocation.",
+      "url": "https://github.com/go-gitea/gitea/releases"
+    },
+    {
+      "category": "Confirmed",
+      "product": "GitHub secret scanning",
+      "change": "Broader generic and provider secret detectors reported in the Monday brief.",
+      "impact": "Additional alerts may be historical rather than new incidents.",
+      "action": "Check public monitoring and push protection; triage by exposure date.",
+      "url": "https://github.blog/changelog/"
+    },
+    {
+      "category": "Confirmed",
+      "product": "AWS EKS",
+      "change": "Support metadata visibility and Auto Mode policy changes were reported in the brief.",
+      "impact": "Sensitive labels and custom IAM policy drift warrant review.",
+      "action": "Keep secrets out of metadata; compare custom policies and test reconciliation.",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/"
+    },
+    {
+      "category": "Emerging",
+      "product": "Temurin / Adoptium",
+      "change": "24 December incident report identified exposure of repository credentials; scope developing.",
+      "impact": "Download provenance must be reviewed; not proof all binaries were modified.",
+      "action": "Verify trusted checksums and signatures; review downloaded JDK artifacts and pinned container digests.",
+      "url": "https://github.com/adoptium/infrastructure/issues/4634"
+    },
+    {
+      "category": "Pilot",
+      "product": "GitHub SARIF",
+      "change": "SARIF completion webhook preview reported in the brief.",
+      "impact": "Upload success is not the same as completed analysis.",
+      "action": "Pilot completion handling with signature validation, delivery deduplication and timeout fallback.",
+      "url": "https://github.blog/changelog/"
+    },
+    {
+      "category": "Confirmed",
+      "product": "Coding-agent skills",
+      "change": "Monday brief flagged malicious skill copies targeting Windows credentials.",
+      "impact": "Windows and WSL-mounted drives may be exposed if malicious code executed.",
+      "action": "Review full source URLs and pinned revisions; if exposure is suspected follow incident response and revoke accessible credentials from a clean device.",
+      "url": "https://vercel.com/blog"
+    }
+  ]
+}

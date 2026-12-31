@@ -1,0 +1,12 @@
+// Device-level output: run ONLY in the authorised Defender tenant.
+DeviceTvmSoftwareVulnerabilities
+| join kind=leftouter (
+    DeviceTvmSoftwareVulnerabilitiesKB
+    | project CveId, CvssScore, IsExploitAvailable, PublishedDate, LastModifiedTime
+) on CveId
+| extend Score = todouble(CvssScore)
+| where VulnerabilitySeverityLevel in~ ("Critical", "High") or Score >= 7.0 or IsExploitAvailable == true
+| project CveId, Score, VulnerabilitySeverityLevel, IsExploitAvailable, DeviceId, DeviceName,
+    OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate,
+    RecommendedSecurityUpdateId, PublishedDate, LastModifiedTime
+| order by IsExploitAvailable desc, Score desc

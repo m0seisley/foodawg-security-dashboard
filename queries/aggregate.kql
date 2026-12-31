@@ -1,0 +1,9 @@
+// INTERNAL ONLY, even aggregate counts can disclose tenant posture.
+DeviceTvmSoftwareVulnerabilities
+| join kind=leftouter (
+    DeviceTvmSoftwareVulnerabilitiesKB
+    | project CveId, CvssScore, IsExploitAvailable
+) on CveId
+| where VulnerabilitySeverityLevel in~ ("High", "Critical") or todouble(CvssScore) >= 7.0 or IsExploitAvailable == true
+| summarize AffectedDevices=dcount(DeviceId), Products=make_set(SoftwareName, 20) by CveId
+| order by AffectedDevices desc

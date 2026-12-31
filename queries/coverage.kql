@@ -1,0 +1,4 @@
+// Observed vulnerability inventory coverage, NOT total onboarded fleet coverage.
+DeviceTvmSoftwareVulnerabilities
+| summarize DevicesWithVulnerabilityRecords=dcount(DeviceId), DistinctCves=dcount(CveId) by OSPlatform
+| order by DevicesWithVulnerabilityRecords desc

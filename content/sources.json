@@ -1,0 +1,51 @@
+{
+  "repositories": [
+    "hashicorp/terraform",
+    "hashicorp/terraform-provider-azurerm",
+    "hashicorp/terraform-provider-aws",
+    "ansible/ansible",
+    "jenkinsci/jenkins",
+    "moby/moby",
+    "containers/podman",
+    "kubernetes/kubernetes",
+    "rancher/rancher",
+    "aquasecurity/trivy",
+    "github/codeql-action",
+    "dependabot/dependabot-core",
+    "bridgecrewio/checkov",
+    "aquasecurity/tfsec",
+    "sigstore/cosign",
+    "anchore/syft",
+    "go-gitea/gitea"
+  ],
+  "manual_sources": [
+    {
+      "name": "Azure DevOps release notes",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/release-notes/"
+    },
+    {
+      "name": "Azure updates",
+      "url": "https://azure.microsoft.com/en-us/updates/"
+    },
+    {
+      "name": "AWS What's New",
+      "url": "https://aws.amazon.com/new/"
+    },
+    {
+      "name": "AWS security bulletins",
+      "url": "https://aws.amazon.com/security/security-bulletins/"
+    },
+    {
+      "name": "GitHub changelog",
+      "url": "https://github.blog/changelog/"
+    },
+    {
+      "name": "Jenkins advisories",
+      "url": "https://www.jenkins.io/security/advisories/"
+    },
+    {
+      "name": "Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide/"
+    }
+  ]
+}
