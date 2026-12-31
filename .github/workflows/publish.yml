@@ -76,7 +76,7 @@ jobs:
         run: bash scripts/archive_git.sh open .archive-store
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
       - name: Build current dashboard, CVE pages, archive search and SEO
         run: python scripts/build.py --archive-dir .archive-store/snapshots
