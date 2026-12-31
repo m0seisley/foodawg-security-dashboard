@@ -1,0 +1,313 @@
+{
+  "cves": [
+    {
+      "id": "CVE-2026-125615",
+      "product": "Six Apart Movable Type / PowerCMS",
+      "score": 9.8,
+      "metrics": [
+        {
+          "score": 9.8,
+          "version": "3.0",
+          "source": "JPCERT CNA",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "severity": "Critical",
+      "kev": true,
+      "description": "Movable Type and Advanced before 9.3.2/9.0.12/8.8.8 by branch; Premium editions use separate builds. PowerCMS 7.00–7.2, 6.00–6.84 and 5.00–5.44.",
+      "action": "Install the latest fixed branch (9.3.3/9.0.13/8.8.9 or later for standard branches to cover both KEVs); check edition-specific guidance and apply the separate PowerCMS update. Preserve evidence and triage. PowerCMS fixes (https://www.powercms.jp/news/release-fix-202612.html).",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-23",
+      "kev_due": null,
+      "vendor_url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+    },
+    {
+      "id": "CVE-2026-138442",
+      "product": "ServiceNow AI Platform",
+      "score": 9.3,
+      "metrics": [
+        {
+          "score": 9.3,
+          "version": "4.0",
+          "source": "ServiceNow CNA",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "severity": "Critical",
+      "kev": true,
+      "description": "Affected builds below the CNA’s branch-specific fixes for Yokohama, Zurich, Australia and Brazil.",
+      "action": "Confirm hosted patch and notification with ServiceNow; for self-hosted, apply branch-specific fixes in KB3241765 (e.g. Yokohama P13 HF5a or Zurich P10 HF4b for those branches). If applicable, preserve logs and triage.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-22",
+      "kev_due": null,
+      "vendor_url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+    },
+    {
+      "id": "CVE-2026-156441",
+      "product": "Quantum CatDV Server",
+      "score": 9.1,
+      "metrics": [
+        {
+          "score": 9.1,
+          "version": "3.1",
+          "source": "MITRE CNA",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "severity": "Critical",
+      "kev": true,
+      "description": "CatDV Server before 10.8.1.",
+      "action": "Upgrade to 10.8.1+; restrict access immediately and preserve account and application logs for triage.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-23",
+      "kev_due": null,
+      "vendor_url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability"
+    },
+    {
+      "id": "CVE-2026-144980",
+      "product": "Six Apart Movable Type",
+      "score": 8.7,
+      "metrics": [
+        {
+          "score": 8.7,
+          "version": "4.0",
+          "source": "JPCERT CNA",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "severity": "High",
+      "kev": true,
+      "description": "Affected Movable Type editions/branches before 9.3.3/9.0.13/8.8.9; vendor urges users on 5.1+ to act.",
+      "action": "Upgrade to 9.3.3/9.0.13/8.8.9 or later as appropriate; use Six Apart’s temporary workaround until patched; review public Data API exposure.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-23",
+      "kev_due": null,
+      "vendor_url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+    },
+    {
+      "id": "CVE-2026-156442",
+      "product": "Quantum CatDV Server",
+      "score": 7.7,
+      "metrics": [
+        {
+          "score": 7.7,
+          "version": "3.1",
+          "source": "MITRE CNA",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "severity": "High",
+      "kev": true,
+      "description": "CatDV Server before 10.8.1.",
+      "action": "Upgrade to 10.8.1+; preserve server evidence, review account changes and file integrity, and rotate credentials if exposure is established.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-23",
+      "kev_due": null,
+      "vendor_url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability"
+    },
+    {
+      "id": "CVE-2026-145459",
+      "product": "Apple MobileBackup",
+      "score": 7,
+      "metrics": [
+        {
+          "score": 7,
+          "version": "3.1",
+          "source": "CISA ADP",
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "severity": "High",
+      "kev": true,
+      "description": "iOS/iPadOS before 27.3.1 on the advised device families.",
+      "action": "Deploy 27.3.1 or later applicable fixes via MDM; escalate forensic review for potentially targeted devices.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "published": null,
+      "modified": null,
+      "kev_added": "2026-12-22",
+      "kev_due": null,
+      "vendor_url": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "id": "CVE-2026-125351",
+      "product": "IBM Verify Identity Access / Security Verify Access",
+      "score": 9.8,
+      "metrics": [
+        {
+          "score": 9.8,
+          "version": "3.1",
+          "source": "IBM CNA",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "severity": "Critical",
+      "kev": false,
+      "description": "Verify Identity Access 11.0–11.0.3.2 IF001; Security Verify Access 10.0–10.0.9.4 IF001. IBM lists Docker and non-Docker distributions.",
+      "action": "Upgrade IBM Verify Identity Access to 11.0.4 or IBM Security Verify Access to 10.0.9.5; redeploy fixed container images where applicable. Restrict unnecessary network exposure while staging the fix.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125351",
+      "published": null,
+      "modified": null,
+      "kev_added": null,
+      "kev_due": null,
+      "vendor_url": "https://www.ibm.com/support/pages/node/7301976"
+    },
+    {
+      "id": "CVE-2026-158040",
+      "product": "Amazon Deep Java Library",
+      "score": 9.8,
+      "metrics": [
+        {
+          "score": 9.8,
+          "version": "3.1",
+          "source": "AWS CNA",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "severity": "Critical",
+      "kev": false,
+      "description": "Deep Java Library model loading before 0.39.0.",
+      "action": "Upgrade to 0.39.0+; load only trusted model artifacts, and rebuild pinned ML images and dependency caches.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158040",
+      "published": null,
+      "modified": null,
+      "kev_added": null,
+      "kev_due": null,
+      "vendor_url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
+    },
+    {
+      "id": "CVE-2026-155803",
+      "product": "AWS Serverless MCP Server",
+      "score": 7.8,
+      "metrics": [
+        {
+          "score": 7.8,
+          "version": "3.1",
+          "source": "AWS CNA",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "severity": "High",
+      "kev": false,
+      "description": "aws-serverless-mcp-server before 0.2.5 when write access is enabled.",
+      "action": "Upgrade to 0.2.5+ and patch forks; disable write access where unnecessary and review IAM changes if potentially exposed.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155803",
+      "published": null,
+      "modified": null,
+      "kev_added": null,
+      "kev_due": null,
+      "vendor_url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/"
+    },
+    {
+      "id": "CVE-2026-156462",
+      "product": "Apache APISIX Ingress Controller",
+      "score": null,
+      "metrics": [],
+      "severity": "Unknown",
+      "kev": false,
+      "description": "Controller 2.1.0–2.2.0 with admission webhook enabled and gateway ≥3.15.0 standalone or ≥3.17.0 with etcd.",
+      "action": "Upgrade controller to 2.3.0. Until patched, disable the webhook or restrict its reachability with NetworkPolicy per Apache.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156462",
+      "published": null,
+      "modified": null,
+      "kev_added": null,
+      "kev_due": null,
+      "vendor_url": "https://lists.apache.org/thread/pf8zvjdsr9g66t6qyk59jgkhhy6pfsg1"
+    }
+  ],
+  "cve_refresh": {
+    "state": "Historical editorial snapshot (not live API coverage)",
+    "observed": "2026-12-28T10:09:03Z",
+    "window_start": "2026-12-21T10:04:00Z",
+    "window_end": "2026-12-28T10:04:00Z",
+    "scope": "Selected public advisories from prior weekly report. No claim of complete NVD coverage.",
+    "catalog_version": "2026.12.23"
+  },
+  "health": {
+    "observed": "2026-12-30T09:58:05Z",
+    "website": {
+      "state": "Reachable",
+      "http": 200,
+      "ms": 5120
+    },
+    "api": {
+      "state": "Reachable",
+      "http": 200,
+      "ms": 4428,
+      "total": 456254,
+      "timestamp": "2026-12-30T09:58:09.415"
+    },
+    "feeds": [
+      {
+        "name": "recent",
+        "timestamp": "2026-12-30T06:00:02Z",
+        "age_hours": 4,
+        "state": "Observed"
+      },
+      {
+        "name": "modified",
+        "timestamp": "2026-12-30T06:00:06Z",
+        "age_hours": 4,
+        "state": "Observed"
+      },
+      {
+        "name": "2026",
+        "timestamp": "2026-12-30T08:00:44Z",
+        "age_hours": 2,
+        "state": "Observed"
+      }
+    ]
+  },
+  "history": [
+    {
+      "observed": "2026-12-30T09:58:05Z",
+      "website": {
+        "state": "Reachable",
+        "http": 200,
+        "ms": 5120
+      },
+      "api": {
+        "state": "Reachable",
+        "http": 200,
+        "ms": 4428,
+        "total": 456254,
+        "timestamp": "2026-12-30T09:58:09.415"
+      },
+      "feeds": [
+        {
+          "name": "recent",
+          "timestamp": "2026-12-30T06:00:02Z",
+          "age_hours": 4,
+          "state": "Observed"
+        },
+        {
+          "name": "modified",
+          "timestamp": "2026-12-30T06:00:06Z",
+          "age_hours": 4,
+          "state": "Observed"
+        },
+        {
+          "name": "2026",
+          "timestamp": "2026-12-30T08:00:44Z",
+          "age_hours": 2,
+          "state": "Observed"
+        }
+      ]
+    }
+  ],
+  "releases": {
+    "observed": null,
+    "items": [],
+    "failures": [],
+    "sources": 0
+  }
+}
